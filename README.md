@@ -4,6 +4,8 @@ A link-safety layer for the Snip shortener. Snip-Guard screens a destination
 for phishing and impersonation signs before a short link resolves, and
 explains every finding in plain language.
 
+**Live demo:** https://mrramissah.github.io/Snip-Guard/
+
 It is built for Ghanaian online trade first: the brand watchlist covers MTN
 and MoMo, Telecel, AT, major Ghana banks, the Ghana Revenue Authority and
 gov.gh, alongside global brands that show up in phishing. The checks
