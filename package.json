@@ -1,0 +1,16 @@
+{
+  "name": "snip-guard",
+  "version": "1.0.0",
+  "description": "Local-first link-safety screening for the Snip shortener. Heuristic phishing and impersonation checks that never fetch the URL.",
+  "type": "module",
+  "main": "js/analyzer.js",
+  "exports": {
+    ".": "./js/analyzer.js"
+  },
+  "scripts": {
+    "test": "node --test tests/analyzer.test.js",
+    "start": "python3 -m http.server 4173"
+  },
+  "keywords": ["phishing", "url-safety", "link-shortener", "ghana", "momo"],
+  "license": "MIT"
+}

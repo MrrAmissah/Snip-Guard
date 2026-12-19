@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snip-Guard. The link checkpoint</title>
+  <meta name="description" content="A local-first link-safety layer for the Snip shortener. Screen destinations for phishing and impersonation before a short link resolves. Nothing you paste leaves your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Crect x='8' y='8' width='16' height='16' fill='%23ffd400' transform='rotate(45 16 16)'/%3E%3Crect x='11' y='14' width='10' height='4' fill='%230b0b0b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the checkpoint</a>
+
+  <div class="wrap">
+    <header class="gatehouse">
+      <a class="brand" href="./" aria-label="Snip-Guard home">
+        <span class="mark" aria-hidden="true"><i></i></span>
+        <span class="wordmark">SNIP-GUARD<small>link checkpoint</small></span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Snip-Guard views">
+        <button role="tab" id="tab-check" aria-controls="view-check" aria-selected="true" data-view="check">Check</button>
+        <button role="tab" id="tab-bulk" aria-controls="view-bulk" aria-selected="false" tabindex="-1" data-view="bulk">Bulk</button>
+        <button role="tab" id="tab-policy" aria-controls="view-policy" aria-selected="false" tabindex="-1" data-view="policy">Policy and lists</button>
+        <button role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" tabindex="-1" data-view="history">History</button>
+      </nav>
+      <p class="local"><b>Runs locally.</b><br>The link is never opened.</p>
+    </header>
+
+    <main id="main">
+      <!-- Check view -->
+      <section id="view-check" role="tabpanel" aria-labelledby="tab-check" class="view">
+        <div class="top-grid">
+          <div class="present">
+            <h1>Present a link.</h1>
+            <p class="present-intro">Paste where a Snip link would send people. Screened here, before it resolves.</p>
+            <form id="check-form" novalidate>
+              <label for="url-input">Destination</label>
+              <textarea id="url-input" name="url" rows="2" inputmode="url" autocomplete="off"
+                        autocapitalize="none" spellcheck="false" aria-describedby="url-error"
+                        placeholder="mtn-momo-verify.example/login"></textarea>
+              <p class="error" id="url-error" role="alert" hidden></p>
+              <div class="actions">
+                <button class="btn btn-go" type="submit">SCREEN THIS LINK</button>
+                <button class="btn btn-clear" type="button" id="clear-check">Clear</button>
+              </div>
+            </form>
+
+            <details class="samples">
+              <summary>Try a sample</summary>
+              <ul class="sample-list" id="example-list"></ul>
+            </details>
+          </div>
+
+          <div class="sign-slot" id="result-panel" aria-live="polite">
+            <div class="sign sign-standby" id="result-empty">
+              <div class="plate-row"><span>Verdict at the gate</span><span>Standing by</span></div>
+              <p class="verdict-word">AT THE<br>GATE</p>
+              <p class="sign-order">No link presented yet.</p>
+              <p class="sign-reason">Screen a destination and the sign goes up here.</p>
+            </div>
+            <div id="result-body" hidden></div>
+          </div>
+        </div>
+
+        <div id="evidence-body" hidden></div>
+
+        <details class="procedure">
+          <summary class="procedure-head"><span id="how-title">Gate procedure</span></summary>
+          <ol class="procedure-grid">
+            <li>
+              <span class="step-no">01</span>
+              <h3>Parse, never visit</h3>
+              <p>The address is taken apart locally: scheme, host, subdomains, path, and parameters. Nothing is fetched.</p>
+            </li>
+            <li>
+              <span class="step-no">02</span>
+              <h3>Score the warning signs</h3>
+              <p>Impersonated brands, lookalike letters, @ tricks, IP hosts, pressure words, and more checks each add points.</p>
+            </li>
+            <li>
+              <span class="step-no">03</span>
+              <h3>Apply your policy</h3>
+              <p>Your warn and block thresholds turn the score into a verdict. Your allowlist and blocklist always win.</p>
+            </li>
+          </ol>
+          <div class="catalogue">
+            <h3>What gets checked</h3>
+            <ul class="check-list">
+              <li>Dangerous schemes</li><li>Brand impersonation</li><li>Typosquats</li>
+              <li>Lookalike characters</li><li>Punycode hosts</li><li>@ address tricks</li>
+              <li>IP address hosts</li><li>Nested shorteners</li><li>Open redirects</li>
+              <li>Pressure words</li><li>Credential-harvest paths</li><li>Free-hosting subdomains</li>
+              <li>Stacked subdomains</li><li>High-abuse endings</li><li>Unusual ports</li>
+              <li>Encoded hosts</li><li>Random-looking domains</li><li>Plain http</li>
+            </ul>
+            <p class="catalogue-note">Brand watchlist: MTN and MoMo, Telecel, AT, major Ghana banks, GRA, gov.gh, plus global brands used in phishing.</p>
+          </div>
+        </details>
+      </section>
+
+      <!-- Bulk view -->
+      <section id="view-bulk" role="tabpanel" aria-labelledby="tab-bulk" class="view" hidden>
+        <div class="sheet sheet-form">
+          <div class="sheet-head">
+            <h2>Present the manifest.</h2>
+          </div>
+          <form id="bulk-form">
+            <label for="bulk-input">Destinations</label>
+            <p class="hint">One per line, up to a few hundred.</p>
+            <textarea id="bulk-input" rows="8" spellcheck="false" autocapitalize="none"
+              placeholder="https://www.mtn.com.gh/momo&#10;mtn-momo-verify.example/login&#10;https://bit.ly/example"></textarea>
+            <div class="actions actions-left">
+              <button class="btn btn-go btn-auto" type="submit">SCREEN ALL LINKS</button>
+              <button class="btn btn-clear" type="button" id="bulk-sample">Load sample list</button>
+              <button class="btn btn-clear" type="button" id="bulk-clear">Clear</button>
+            </div>
+          </form>
+        </div>
+        <div id="bulk-results" aria-live="polite"></div>
+      </section>
+
+      <!-- Policy view -->
+      <section id="view-policy" role="tabpanel" aria-labelledby="tab-policy" class="view" hidden>
+        <div class="policy-grid">
+          <div class="sheet">
+            <div class="sheet-head">
+              <h2>Gate rules.</h2>
+            </div>
+            <p class="panel-note">Lower is stricter. Saved on this device.</p>
+            <form id="policy-form">
+              <div class="threshold-grid">
+                <div class="field">
+                  <label for="warn-at">Warn at score</label>
+                  <input id="warn-at" type="number" min="1" max="99" step="1" inputmode="numeric">
+                </div>
+                <div class="field">
+                  <label for="block-at">Block at score</label>
+                  <input id="block-at" type="number" min="2" max="100" step="1" inputmode="numeric">
+                </div>
+              </div>
+              <p class="error" id="policy-error" role="alert" hidden></p>
+              <div class="actions actions-left">
+                <button class="btn btn-go btn-auto" type="submit">SAVE THRESHOLDS</button>
+                <button class="btn btn-clear" type="button" id="policy-reset">Reset to defaults</button>
+              </div>
+              <p class="saved-note" id="policy-saved" role="status" hidden>Saved.</p>
+            </form>
+          </div>
+
+          <div class="sheet">
+            <div class="sheet-head">
+              <h2>The registers.</h2>
+            </div>
+            <p class="panel-note">Lists override the score. Subdomains follow their parent.</p>
+            <form id="list-form">
+              <div class="register-form">
+                <div class="field">
+                  <label for="list-domain">Domain</label>
+                  <input id="list-domain" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="partner.example.com">
+                </div>
+                <div class="field">
+                  <label for="list-kind">Register</label>
+                  <select id="list-kind">
+                    <option value="allowlist">Admitted (allowlist)</option>
+                    <option value="blocklist">Refused entry (blocklist)</option>
+                  </select>
+                </div>
+              </div>
+              <p class="error" id="list-error" role="alert" hidden></p>
+              <div class="actions actions-left">
+                <button class="btn btn-go btn-auto" type="submit">ENTER IN REGISTER</button>
+              </div>
+            </form>
+            <div class="registers">
+              <div class="register register-allow">
+                <h3><span class="register-stamp">ADMITTED</span> Allowlist <span class="count" id="allow-count"></span></h3>
+                <ul class="domain-list" id="allow-list"></ul>
+              </div>
+              <div class="register register-block">
+                <h3><span class="register-stamp">REFUSED</span> Blocklist <span class="count" id="block-count"></span></h3>
+                <ul class="domain-list" id="block-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History view -->
+      <section id="view-history" role="tabpanel" aria-labelledby="tab-history" class="view" hidden>
+        <div class="sheet">
+          <div class="sheet-head">
+            <h2>Gate logbook.</h2>
+          </div>
+          <p class="panel-note">This browser only, capped at 200. URLs stay text, never links.</p>
+          <div class="actions actions-left logbook-actions" id="history-actions">
+            <button class="btn btn-clear btn-small" type="button" id="history-export-json">Export JSON</button>
+            <button class="btn btn-clear btn-small" type="button" id="history-export-csv">Export CSV</button>
+            <button class="btn btn-clear btn-small btn-danger" type="button" id="history-clear">Clear history</button>
+          </div>
+          <div id="history-body" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Heuristic screening only. Allowed is not proof a page is honest. Links are never opened.</p>
+      <p class="footer-meta">Snip-Guard · MIT · no tracking, no network calls</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
