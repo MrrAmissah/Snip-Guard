@@ -7,7 +7,7 @@ explains every finding in plain language.
 **Live demo:** https://mrramissah.github.io/Snip-Guard/
 
 It is built for Ghanaian online trade first: the brand watchlist covers MTN
-and MoMo, Telecel, AT, major Ghana banks, the Ghana Revenue Authority and
+and MoMo, Telecel, AT, all 23 Bank of Ghana licensed banks, the Ghana Revenue Authority and
 gov.gh, alongside global brands that show up in phishing. The checks
 themselves are general.
 

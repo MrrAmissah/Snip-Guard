@@ -32,11 +32,31 @@ test("official Ghana telecom and MoMo domains are allowed", () => {
 
 test("official Ghana bank and government domains are allowed, login paths included", () => {
   for (const url of [
-    "https://www.stanbicbank.com.gh/login",
-    "https://absa.com.gh",
+    // All 23 Bank of Ghana licensed universal banks (checked 2026-12-20)
+    "https://www.absa.com.gh",
+    "https://ghana.accessbankplc.com",
+    "https://www.agricbank.com",
+    "https://www.boaghana.com",
+    "https://www.calbank.net",
+    "https://www.cbg.com.gh",
     "https://www.ecobank.com",
     "https://fidelitybank.com.gh",
+    "https://www.firstatlanticbank.com.gh",
+    "https://www.fbnbankghana.com",
+    "https://www.firstnationalbank.com.gh",
     "https://gcbbank.com.gh",
+    "https://www.gtbghana.com",
+    "https://www.nib-ghana.com",
+    "https://www.omnibsic.com.gh",
+    "https://www.prudentialbank.com.gh",
+    "https://www.republicghana.com",
+    "https://www.societegenerale.com.gh",
+    "https://www.stanbicbank.com.gh/login",
+    "https://www.sc.com/gh",
+    "https://www.ubagroup.com",
+    "https://www.myumbbank.com",
+    "https://www.zenithbank.com.gh",
+    "https://www.bog.gov.gh",
     "https://gra.gov.gh",
     "https://www.gov.gh",
   ]) {
@@ -44,6 +64,21 @@ test("official Ghana bank and government domains are allowed, login paths includ
     assert.equal(result.verdict, "allow", url);
     assert.equal(result.score, 0, url);
   }
+});
+
+test("unverified lookalike bank domains are not treated as official", () => {
+  // gtbank.com.gh / accessbank.com.gh / calbank.net.gh are not on the
+  // Bank of Ghana list; fidelity.com is a different (US) company.
+  for (const url of [
+    "https://gtbank.com.gh/login",
+    "https://accessbank.com.gh/login",
+    "https://calbank.net.gh/login",
+  ]) {
+    const result = analyzeUrl(url);
+    assert.notEqual(result.verdict, "allow", url);
+    assert.equal(result.officialBrand, null, url);
+  }
+  assert.notEqual(analyzeUrl("https://www.fidelity.com").officialBrand, "Fidelity Bank Ghana");
 });
 
 test("ordinary small-business and global domains are allowed", () => {
